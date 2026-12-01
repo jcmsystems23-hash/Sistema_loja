@@ -320,13 +320,13 @@ td.act .btn+.btn{margin-left:4px}
   body.imprimindo-etiquetas.etq-uma30{page:uma30}
   body.imprimindo-etiquetas.etq-uma40{page:uma40}
   body.imprimindo-etiquetas.etq-uma40 #etiqueta-impressao{width:40mm;margin:0;grid-template-columns:40mm;grid-auto-rows:40mm;gap:0}
-  body.imprimindo-etiquetas.etq-uma40 .etiqueta-produto{box-sizing:border-box;width:40mm;height:40mm;padding:1.4mm 1mm 1.2mm;border:0;break-inside:avoid;page-break-inside:avoid;justify-content:flex-start}
-  body.imprimindo-etiquetas.etq-uma40 .etiqueta-nome{max-height:8.4mm;font-size:10.5px;line-height:1.08}
-  body.imprimindo-etiquetas.etq-uma40 .etiqueta-sku{margin-top:auto;margin-bottom:.4mm;font-size:8px;font-weight:700;line-height:1}
-  body.imprimindo-etiquetas.etq-uma40 .etiqueta-ean{width:38mm;height:14.4mm;max-height:14.4mm;flex:none}
-  body.imprimindo-etiquetas.etq-uma40 .etiqueta-preco{margin-top:.5mm;font-size:16px}
-  body.imprimindo-etiquetas.etq-uma40 .etiqueta-preco small{font-size:7.5px;font-weight:700}
-  body.imprimindo-etiquetas.etq-uma40 .etiqueta-parc{margin-top:.6mm;margin-bottom:.4mm;font-size:8px;font-weight:700;line-height:1;white-space:nowrap}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-produto{box-sizing:border-box;width:40mm;height:40mm;padding:1.3mm .3mm 1.1mm;border:0;break-inside:avoid;page-break-inside:avoid;justify-content:flex-start}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-nome{max-height:10.4mm;font-size:12px;line-height:1.05;padding:0 .8mm;box-sizing:border-box}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-sku{margin-top:auto;margin-bottom:.4mm;font-size:9px;font-weight:700;line-height:1}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-ean{width:39.4mm;height:14.4mm;max-height:14.4mm;flex:none}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-preco{margin-top:.5mm;font-size:16.5px;white-space:nowrap}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-preco small{font-size:9px;font-weight:700}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-parc{margin-top:.5mm;margin-bottom:.3mm;font-size:9.5px;font-weight:700;line-height:1;white-space:nowrap}
   body.imprimindo-etiquetas.etq-uma30 #etiqueta-impressao{width:50mm;margin:0;grid-template-columns:50mm;grid-auto-rows:30mm;gap:0}
   body.imprimindo-etiquetas.etq-uma30 .etiqueta-produto{border:0;padding:1.6mm 2mm;break-inside:avoid;page-break-inside:avoid}
   body.imprimindo-recibo>*:not(#recibo-impressao){display:none!important}
@@ -1700,7 +1700,7 @@ function ean13Svg(code,esticar){
   var bits='101';for(var i=1;i<=6;i++){var n=Number(code.charAt(i));bits+=parity.charAt(i-1)==='L'?L[n]:G[n]}
   bits+='01010';for(var j=7;j<13;j++)bits+=R[Number(code.charAt(j))];bits+='101';
   var bars='';for(var x=0;x<bits.length;x++)if(bits.charAt(x)==='1'){var guard=x<3||(x>=45&&x<50)||x>=92;bars+='<rect x="'+(10+x)+'" y="0" width="1" height="'+(guard?42:38)+'"/>'}
-  return '<svg class="etiqueta-ean" viewBox="0 0 115 52"'+(esticar?' preserveAspectRatio="none"':'')+' xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Código de barras '+code+'"><g fill="#000" shape-rendering="crispEdges">'+bars+'</g><text x="57.5" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#000">'+code+'</text></svg>';
+  return '<svg class="etiqueta-ean" viewBox="'+(esticar?'5 0 105 52':'0 0 115 52')+'"'+(esticar?' preserveAspectRatio="none"':'')+' xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Código de barras '+code+'"><g fill="#000" shape-rendering="crispEdges">'+bars+'</g><text x="57.5" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#000">'+code+'</text></svg>';
 }
 function precoEtiqueta(p,comParcela){
   var v=Number(p.preco)||0;
