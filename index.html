@@ -323,8 +323,10 @@ td.act .btn+.btn{margin-left:4px}
   body.imprimindo-etiquetas.etq-uma40 .etiqueta-produto{box-sizing:border-box;width:40mm;height:40mm;padding:1.4mm 1mm 1.2mm;border:0;break-inside:avoid;page-break-inside:avoid;justify-content:flex-start}
   body.imprimindo-etiquetas.etq-uma40 .etiqueta-nome{max-height:8.4mm;font-size:10.5px;line-height:1.08}
   body.imprimindo-etiquetas.etq-uma40 .etiqueta-sku{margin-top:auto;margin-bottom:.4mm;font-size:8px;font-weight:700;line-height:1}
-  body.imprimindo-etiquetas.etq-uma40 .etiqueta-ean{width:38mm;height:17.2mm;max-height:17.2mm;flex:none}
-  body.imprimindo-etiquetas.etq-uma40 .etiqueta-preco{margin-top:.6mm;font-size:17px}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-ean{width:38mm;height:14.4mm;max-height:14.4mm;flex:none}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-preco{margin-top:.5mm;font-size:16px}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-preco small{font-size:7.5px;font-weight:700}
+  body.imprimindo-etiquetas.etq-uma40 .etiqueta-parc{margin-top:.6mm;margin-bottom:.4mm;font-size:8px;font-weight:700;line-height:1;white-space:nowrap}
   body.imprimindo-etiquetas.etq-uma30 #etiqueta-impressao{width:50mm;margin:0;grid-template-columns:50mm;grid-auto-rows:30mm;gap:0}
   body.imprimindo-etiquetas.etq-uma30 .etiqueta-produto{border:0;padding:1.6mm 2mm;break-inside:avoid;page-break-inside:avoid}
   body.imprimindo-recibo>*:not(#recibo-impressao){display:none!important}
@@ -1687,9 +1689,9 @@ function oferecerImpressaoVenda(doc){
 }
 function etiquetasForm(id){
   var p=S.produtos.find(function(x){return x.id===id});if(!p)return;
-  openModal('<form class="sheet sm" id="etiquetaf" data-id="'+esc(id)+'"><div class="sh-h"><h2>Imprimir etiquetas</h2><button type="button" class="x" data-m="close" aria-label="Fechar">×</button></div><div class="sh-b"><div><b>'+esc(prodLabel(p))+'</b><div class="sub">Preço unitário: '+brl(p.preco)+'</div><div class="sub">EAN-13: '+esc(p.codigoBarras||'Será gerado ao salvar/imprimir')+'</div></div><label class="fld"><span>Modelo da etiqueta</span><select id="etq-modelo"><option value="uma40">Rolo 1 coluna, 40 × 40 mm</option><option value="uma50">Rolo 1 coluna, 50 × 50 mm</option><option value="uma30">Rolo 1 coluna, 50 × 30 mm</option><option value="rolo">Rolo 2 colunas, 50 × 50 mm</option><option value="a4">Folha A4 com etiquetas de 50 × 30 mm (teste)</option></select></label><label class="fld"><span>Quantidade de etiquetas</span><input id="etq-qtd" type="number" min="1" max="300" step="1" value="1" required></label><div class="hint2">Na tela de impressão: escolha a impressora de etiquetas, margens “Nenhuma” e escala 100%.</div><div class="erros" id="erros"></div></div><div class="sh-f"><button type="button" class="btn ghost" data-m="close">Cancelar</button><button class="btn" type="submit">Imprimir</button></div></form>');
+  openModal('<form class="sheet sm" id="etiquetaf" data-id="'+esc(id)+'"><div class="sh-h"><h2>Imprimir etiquetas</h2><button type="button" class="x" data-m="close" aria-label="Fechar">×</button></div><div class="sh-b"><div><b>'+esc(prodLabel(p))+'</b><div class="sub">Preço unitário: '+brl(p.preco)+'</div><div class="sub">EAN-13: '+esc(p.codigoBarras||'Será gerado ao salvar/imprimir')+'</div></div><label class="fld"><span>Modelo da etiqueta</span><select id="etq-modelo"><option value="uma40">Rolo 1 coluna, 40 × 40 mm</option><option value="uma50">Rolo 1 coluna, 50 × 50 mm</option><option value="uma30">Rolo 1 coluna, 50 × 30 mm</option><option value="rolo">Rolo 2 colunas, 50 × 50 mm</option><option value="a4">Folha A4 com etiquetas de 50 × 30 mm (teste)</option></select></label><label class="fld"><span>Parcelamento na etiqueta (só no modelo 40 × 40)</span><select id="etq-parc"><option value="1">Mostrar "à vista" e "ou até 4x sem juros"</option><option value="0">Mostrar só o preço</option></select></label><label class="fld"><span>Quantidade de etiquetas</span><input id="etq-qtd" type="number" min="1" max="300" step="1" value="1" required></label><div class="hint2">Na tela de impressão: escolha a impressora de etiquetas, margens “Nenhuma” e escala 100%.</div><div class="erros" id="erros"></div></div><div class="sh-f"><button type="button" class="btn ghost" data-m="close">Cancelar</button><button class="btn" type="submit">Imprimir</button></div></form>');
 }
-function ean13Svg(code){
+function ean13Svg(code,esticar){
   code=String(code||'');if(!ean13Valido(code))throw new Error('O código deste produto não é um EAN-13 válido. Edite o produto e deixe o campo vazio para gerar um código interno.');
   var L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
   var G=['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
@@ -1698,7 +1700,13 @@ function ean13Svg(code){
   var bits='101';for(var i=1;i<=6;i++){var n=Number(code.charAt(i));bits+=parity.charAt(i-1)==='L'?L[n]:G[n]}
   bits+='01010';for(var j=7;j<13;j++)bits+=R[Number(code.charAt(j))];bits+='101';
   var bars='';for(var x=0;x<bits.length;x++)if(bits.charAt(x)==='1'){var guard=x<3||(x>=45&&x<50)||x>=92;bars+='<rect x="'+(10+x)+'" y="0" width="1" height="'+(guard?42:38)+'"/>'}
-  return '<svg class="etiqueta-ean" viewBox="0 0 115 52" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Código de barras '+code+'"><g fill="#000" shape-rendering="crispEdges">'+bars+'</g><text x="57.5" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#000">'+code+'</text></svg>';
+  return '<svg class="etiqueta-ean" viewBox="0 0 115 52"'+(esticar?' preserveAspectRatio="none"':'')+' xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Código de barras '+code+'"><g fill="#000" shape-rendering="crispEdges">'+bars+'</g><text x="57.5" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#000">'+code+'</text></svg>';
+}
+function precoEtiqueta(p,comParcela){
+  var v=Number(p.preco)||0;
+  if(!comParcela)return '<div class="etiqueta-preco">'+brl(v)+'</div>';
+  var n=Math.min(4,Math.floor(v/5)),parc=n>=2?'<div class="etiqueta-parc">ou '+n+'x de '+brl(Math.round(v/n*100)/100)+' sem juros</div>':'';
+  return '<div class="etiqueta-preco">'+brl(v)+' <small>à vista</small></div>'+parc;
 }
 async function imprimirEtiquetas(form){
   var id=form.dataset.id,p=S.produtos.find(function(x){return x.id===id}),qtd=Number($('#etq-qtd').value),modelo=($('#etq-modelo')||{}).value||'uma40';if(['a4','rolo','uma40','uma50','uma30'].indexOf(modelo)<0)modelo='uma40';
@@ -1707,8 +1715,8 @@ async function imprimirEtiquetas(form){
   var btn=$('button[type="submit"]',form);if(btn)btn.disabled=true;
   try{
     if(!p.codigoBarras){var saved=await db.collection('produtos').doc(id).set(strip(p));p.codigoBarras=saved&&saved.codigoBarras||''}
-    var svg=ean13Svg(p.codigoBarras),nome=[p.nome,p.tamanho?'Tam. '+p.tamanho:'',p.cor?'Cor '+p.cor:''].filter(Boolean).join(' · ');
-    var label='<div class="etiqueta-produto"><div class="etiqueta-nome">'+esc(nome)+'</div><div class="etiqueta-sku">'+esc(p.sku||'')+'</div>'+svg+'<div class="etiqueta-preco">'+brl(p.preco)+'</div></div>';
+    var svg=ean13Svg(p.codigoBarras,modelo==='uma40'),nome=[p.nome,p.tamanho?'Tam. '+p.tamanho:'',p.cor?'Cor '+p.cor:''].filter(Boolean).join(' · ');
+    var label='<div class="etiqueta-produto"><div class="etiqueta-nome">'+esc(nome)+'</div><div class="etiqueta-sku">'+esc(p.sku||'')+'</div>'+svg+precoEtiqueta(p,modelo==='uma40'&&($('#etq-parc')||{}).value!=='0')+'</div>';
     var printNode=document.createElement('div');printNode.id='etiqueta-impressao';printNode.innerHTML=Array(qtd).fill(label).join('');document.body.appendChild(printNode);closeModal();document.body.classList.add('imprimindo-etiquetas');if(modelo==='rolo')document.body.classList.add('etq-rolo');if(modelo==='uma50')document.body.classList.add('etq-rolo','etq-uma','etq-uma50');if(modelo==='uma30')document.body.classList.add('etq-uma','etq-uma30');if(modelo==='uma40')document.body.classList.add('etq-uma40');
     try{window.print()}finally{document.body.classList.remove('imprimindo-etiquetas','etq-rolo','etq-uma','etq-uma50','etq-uma30','etq-uma40');printNode.remove()}
   }catch(err){if(btn)btn.disabled=false;toast('Não foi possível gerar as etiquetas: '+(err&&err.message||err))}
