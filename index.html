@@ -331,7 +331,7 @@ td.act .btn+.btn{margin-left:4px}
   body.imprimindo-etiquetas.etq-uma30 .etiqueta-produto{border:0;padding:1.6mm 2mm;break-inside:avoid;page-break-inside:avoid}
   body.imprimindo-recibo>*:not(#recibo-impressao){display:none!important}
   body.imprimindo-recibo #recibo-impressao{display:block!important;position:fixed;inset:0;width:100%;background:#fff;color:#000}
-  .recibo-papel{width:76mm;max-width:100%;margin:0 auto;padding:4mm;font:12px Arial,sans-serif;color:#000}
+  .recibo-papel{box-sizing:border-box;width:76mm;max-width:100%;margin:0 auto;padding:2mm 3mm;font:13px/1.25 Arial,sans-serif;color:#000}
   body.imprimindo-recibo-baixa{page:recibo80}
   body.imprimindo-recibo-baixa>*:not(#recibo-baixa-impressao){display:none!important}
   body.imprimindo-recibo-baixa #recibo-baixa-impressao{display:block!important;position:static;width:80mm;margin:0;background:#fff;color:#000}
@@ -372,22 +372,24 @@ td.act .btn+.btn{margin-left:4px}
   .recibo-papel .item{margin:7px 0}
   .recibo-papel .item strong{display:block}
   .recibo-papel .valor{text-align:right}
-  .recibo-papel .itens-recibo{display:table;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box;border-collapse:collapse;table-layout:fixed;font-size:7px;font-variant-numeric:tabular-nums}
-  .recibo-papel .itens-recibo th{font-size:7px;text-align:right;padding:2px 1px;border-bottom:1px solid #555;white-space:normal;line-height:1.1}
+  .recibo-papel .itens-recibo{display:table;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box;border-collapse:collapse;table-layout:fixed;font-size:11px;font-variant-numeric:tabular-nums}
+  .recibo-papel .itens-recibo th{color:#000!important;font-size:10px;text-align:right;padding:2px 1px;border-bottom:1px solid #555;white-space:normal;line-height:1.1}
   .recibo-papel .itens-recibo th:first-child,.recibo-papel .itens-recibo td:first-child{text-align:left}
   .recibo-papel .itens-recibo td{padding:3px 1px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
   .recibo-papel .itens-recibo .nome-item td{text-align:left;font-weight:700;padding-top:5px}
-  .recibo-papel .itens-recibo .detalhe-item td{text-align:left;font-size:7px;padding-top:0;color:#333}
-  .recibo-papel .parcelas-recibo{width:100%;max-width:100%;margin-top:6px;font-size:8px;line-height:1.25;overflow-wrap:anywhere}
+  .recibo-papel .itens-recibo .detalhe-item td{text-align:left;font-size:10px;padding-top:0;color:#000}
+  .recibo-papel .parcelas-recibo{width:100%;max-width:100%;margin-top:6px;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
   .recibo-papel .parcelas-recibo .titulo{font-weight:700;margin-bottom:2px}
-  .recibo-papel .parcelas-recibo .cabecalho,.recibo-papel .parcelas-recibo .parcela{display:grid;grid-template-columns:10mm 1fr auto;column-gap:1mm;align-items:start}
-  .recibo-papel .parcelas-recibo .cabecalho{font-size:7px;font-weight:700;border-bottom:1px solid #999;padding-bottom:1px;margin-bottom:1px}
+  .recibo-papel .parcelas-recibo .cabecalho,.recibo-papel .parcelas-recibo .parcela{display:grid;grid-template-columns:13mm 1fr auto;column-gap:1mm;align-items:start}
+  .recibo-papel .parcelas-recibo .cabecalho{font-size:10px;font-weight:700;border-bottom:1px solid #999;padding-bottom:1px;margin-bottom:1px}
   .recibo-papel .parcelas-recibo .parcela span:nth-child(2),.recibo-papel .parcelas-recibo .parcela span:nth-child(3){text-align:right}
-  .recibo-papel .parcelas-recibo.cartao .cabecalho,.recibo-papel .parcelas-recibo.cartao .parcela{grid-template-columns:10mm 1fr}
+  .recibo-papel .parcelas-recibo.cartao .cabecalho,.recibo-papel .parcelas-recibo.cartao .parcela{grid-template-columns:13mm 1fr}
   .recibo-papel .parcelas-recibo.cartao .cabecalho span:last-child,.recibo-papel .parcelas-recibo.cartao .parcela span:last-child{text-align:right}
   .recibo-papel .total-label{font-weight:700}
+  .recibo-papel .total,.recibo-papel .info-dinheiro,.recibo-papel .linha-valor{display:flex;justify-content:space-between;align-items:baseline;gap:2mm}
+  .recibo-papel .info-dinheiro{font-size:13px;margin-top:2px}
   .recibo-papel .total{font-size:16px;font-weight:700}
-  .recibo-papel .rodape{font-size:10px;text-align:center;margin-top:12px}
+  .recibo-papel .rodape{font-size:11px;text-align:center;margin-top:12px}
   body.imprimindo-carne{page:carne}
   body.imprimindo-carne>*:not(#carne-impressao){display:none!important}
   body.imprimindo-carne #carne-impressao{display:block!important;position:static;width:210mm;background:#fff;color:#000}
@@ -422,12 +424,12 @@ td.act .btn+.btn{margin-left:4px}
   .carne-valor{position:absolute;right:3mm;top:11mm;text-align:right;font-size:7pt;color:#687181}
   .carne-valor b{display:block;font-size:12pt;color:#202531;margin-top:.5mm}
   .carne-assinatura-loja{position:absolute;left:3mm;bottom:2mm;width:48%;text-align:center;font-size:7pt;color:#596272;border-top:1px solid #8c94a0;padding-top:1mm}
-  .recibo-papel .agradecimento{font-size:10px;text-align:center;font-weight:700;margin-top:8px}
-  .recibo-papel .loja-cabecalho{text-align:center;font-size:8px;line-height:1.25;margin:0 0 8px;overflow-wrap:anywhere}
-  .recibo-papel .loja-cabecalho .nome-loja{font-size:13px;font-weight:700;margin-bottom:2px}
-  .recibo-papel .loja-cabecalho .razao-loja{font-size:7px}
+  .recibo-papel .agradecimento{font-size:12px;text-align:center;font-weight:700;margin-top:8px}
+  .recibo-papel .loja-cabecalho{text-align:center;font-size:11px;line-height:1.25;margin:0 0 8px;overflow-wrap:anywhere}
+  .recibo-papel .loja-cabecalho .nome-loja{font-size:16px;font-weight:700;margin-bottom:2px}
+  .recibo-papel .loja-cabecalho .razao-loja{font-size:10px}
   .recibo-papel .recibo-via+.recibo-via{border-top:1px dashed #555;margin-top:4mm;padding-top:3mm}
-  .recibo-papel .identificacao-via{text-align:center;font-size:9px;font-weight:700;letter-spacing:.4px;margin:0 0 5px}
+  .recibo-papel .identificacao-via{text-align:center;font-size:11px;font-weight:700;letter-spacing:.4px;margin:0 0 5px}
   body.imprimindo-relatorio>.app-shell{display:block!important;min-height:0;height:auto;background:#fff;color:#000}
   body.imprimindo-relatorio .sidebar,body.imprimindo-relatorio .topbar,body.imprimindo-relatorio #modal,body.imprimindo-relatorio #toast{display:none!important}
   body.imprimindo-relatorio .workspace{display:block!important;width:100%;min-width:0;max-width:none;margin:0;padding:0;background:#fff;color:#000}
@@ -1744,7 +1746,7 @@ function imprimirRecibo(id,draft){
     '<div><b>Venda:</b> #'+esc(d.numero)+'</div><div><b>Data:</b> '+fd(d.data)+'</div>'+
     '<div><b>Cliente:</b> '+esc(nomeCli(d))+'</div><div><b>Pagamento:</b> '+esc(pagamento)+'</div>'+
     '<div class="linha"></div><table class="itens-recibo"><colgroup><col style="width:10%"><col style="width:27%"><col style="width:31%"><col style="width:32%"></colgroup><thead><tr><th>Qtde</th><th>Preço<br>unitário</th><th>Acresc./<br>Desc.</th><th>Preço<br>total</th></tr></thead><tbody>'+itens+'</tbody></table><div class="linha"></div>'+
-    (nz(d.desconto)?'<div>Desconto na venda <span style="float:right">− '+brl(d.desconto)+'</span></div>':'')+
+    (nz(d.desconto)?'<div class="linha-valor">Desconto na venda <span style="float:right">− '+brl(d.desconto)+'</span></div>':'')+
     '<div class="total total-label">Total da compra <span style="float:right">'+brl(d.total)+'</span></div>'+dinheiroHtml+parcelasHtml+
     '<div class="rodape">Este comprovante registra a venda e o pagamento. Não substitui nota fiscal ou NFC-e quando exigidas.</div><div class="agradecimento">Obrigado pela preferência! Volte sempre.</div></section>'}
   var html='<div id="recibo-impressao"><div class="recibo-papel">'+viaRecibo('VIA DO CLIENTE')+viaRecibo('VIA DA LOJA')+'</div></div>';
